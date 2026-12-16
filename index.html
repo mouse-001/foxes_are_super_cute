@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>狐狸超可愛 | Foxes Are Super Cute</title>
+  <!-- 引入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入 Tone.js 產生療癒合成音效 (無外部音檔依賴) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <!-- 引入 Google Fonts: Noto Sans TC 與 Zen Maru Gothic 圓體增加日系可愛感 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FFFDF9',
+              100: '#FFF8EC',
+              200: '#FCEFD9',
+              300: '#F5DFC1',
+            },
+            fox: {
+              300: '#FFA463',
+              400: '#FF8438',
+              500: '#F26419',
+              600: '#D94E0F',
+              700: '#9E3306',
+            },
+            forest: {
+              100: '#E7F0EA',
+              300: '#9DC1AC',
+              500: '#4A7C59',
+              700: '#2D4F38',
+              900: '#1B3222',
+            }
+          },
+          fontFamily: {
+            sans: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(242, 100, 25, 0.12)',
+            'card': '0 12px 24px -6px rgba(45, 79, 56, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 自訂日系插畫質感與動畫 */
+    body {
+      background-color: #FFFDF9;
+      background-image: radial-gradient(#F5DFC1 1.2px, transparent 1.2px);
+      background-size: 28px 28px;
+      color: #2D4F38;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* SVG 狐狸互動動畫 */
+    #left-ear, #right-ear {
+      transform-box: fill-box;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+    #left-ear { transform-origin: 85% 90%; }
+    #right-ear { transform-origin: 15% 90%; }
+
+    .ear-twitch-left {
+      animation: twitchLeft 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .ear-twitch-right {
+      animation: twitchRight 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes twitchLeft {
+      0%, 100% { transform: rotate(0deg); }
+      35% { transform: rotate(-18deg) scaleY(0.95); }
+      70% { transform: rotate(6deg); }
+    }
+    @keyframes twitchRight {
+      0%, 100% { transform: rotate(0deg); }
+      35% { transform: rotate(18deg) scaleY(0.95); }
+      70% { transform: rotate(-6deg); }
+    }
+
+    /* 尾巴搖擺動畫 */
+    #fox-tail {
+      transform-box: fill-box;
+      transform-origin: 20% 80%;
+      animation: tailWag 3.2s ease-in-out infinite;
+    }
+    .tail-wag-fast {
+      animation: tailWag 0.45s ease-in-out infinite !important;
+    }
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(9deg); }
+    }
+
+    /* 鼻子點擊彈跳 */
+    #fox-nose {
+      transform-box: fill-box;
+      transform-origin: center;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    #fox-nose:active {
+      transform: scale(0.8);
+    }
+
+    /* 漂浮粒子特效 (愛心/文字泡泡) */
+    .floating-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      animation: floatUpFade 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes floatUpFade {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 0) scale(0.6);
+      }
+      20% {
+        opacity: 1;
+        transform: translate(-50%, -18px) scale(1.08);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -75px) scale(0.95);
+      }
+    }
+
+    /* 3D 翻轉卡片 CSS */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    /* 進度條平滑光澤 */
+    .progress-bar-fill {
+      transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* 籤筒搖晃動畫 */
+    @keyframes shakeBox {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-10deg) translateY(-4px); }
+      40% { transform: rotate(10deg) translateY(-6px); }
+      60% { transform: rotate(-8deg) translateY(-3px); }
+      80% { transform: rotate(8deg) translateY(-2px); }
+    }
+    .shaking {
+      animation: shakeBox 0.6s ease-in-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-fox-300 selection:text-white">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-40 bg-cream-50/85 backdrop-blur-md border-b border-cream-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-2xl bg-fox-500 text-white flex items-center justify-center text-xl shadow-sm group-hover:rotate-12 transition-transform">🦊</span>
+        <div>
+          <span class="font-bold text-lg sm:text-xl tracking-wide text-forest-900">狐狸超可愛</span>
+          <span class="hidden sm:inline-block text-xs text-fox-600 font-medium ml-1.5 bg-fox-300/20 px-2 py-0.5 rounded-full">Foxes Are Super Cute</span>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-1.5 sm:gap-4 text-sm font-bold text-forest-700">
+        <a href="#nurture-zone" class="px-3 py-1.5 rounded-full hover:bg-cream-200 transition-colors">餵食撫摸</a>
+        <a href="#encyclopedia" class="px-3 py-1.5 rounded-full hover:bg-cream-200 transition-colors">狐狸圖鑑</a>
+        <a href="#omikuji" class="px-3 py-1.5 rounded-full hover:bg-cream-200 transition-colors">療癒籤筒</a>
+        <button id="sound-toggle" aria-label="切換音效" class="ml-1 p-2 rounded-full bg-forest-100 text-forest-700 hover:bg-forest-300/40 transition-colors" title="點擊開啟/關閉可愛音效">
+          🔊
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-20 space-y-16 sm:space-y-24">
+
+    <!-- 1. 療癒主視覺 + 2. 互動餵食與撫摸養成區 -->
+    <section id="nurture-zone" class="relative bg-cream-100 rounded-[2.25rem] p-6 sm:p-10 border-2 border-cream-200 shadow-soft overflow-hidden">
+      <!-- 背景裝飾葉片與雲朵 -->
+      <div class="absolute -top-10 -right-10 w-44 h-44 bg-fox-300/15 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="absolute -bottom-12 -left-12 w-52 h-52 bg-forest-300/20 rounded-full blur-2xl pointer-events-none"></div>
+
+      <div class="text-center max-w-xl mx-auto mb-4">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-forest-100 text-forest-700 text-xs sm:text-sm font-bold tracking-wider mb-2">
+          🌿 森林裡的毛茸茸夥伴
+        </span>
+        <h1 class="text-2xl sm:text-4xl font-black text-forest-900 tracking-tight">
+          今天也要被小狐狸治癒嗎？
+        </h1>
+        <p class="text-sm sm:text-base text-forest-700/80 mt-2">
+          移動滑鼠讓牠看著你！試著<span class="text-fox-600 font-bold">點點耳朵、按按鼻頭、摸摸頭頂</span>，或餵牠吃點心吧～
+        </p>
+      </div>
+
+      <!-- 狀態徽章與等級顯示 -->
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-4">
+        <div id="mood-badge" class="px-4 py-1.5 rounded-full bg-white border border-cream-300 shadow-sm text-sm font-bold text-fox-600 flex items-center gap-1.5">
+          <span>✨ 狀態：</span>
+          <span id="fox-status-text">好奇地歪頭看著你</span>
+        </div>
+        <div id="unlock-badge" class="px-4 py-1.5 rounded-full bg-forest-700 text-cream-50 text-xs sm:text-sm font-bold shadow-sm">
+          🏅 稱號：<span id="fox-title-text">初見面小奶狐</span>
+        </div>
+      </div>
+
+      <!-- 核心動態 SVG 狐狸舞台 -->
+      <div class="relative flex flex-col items-center justify-center my-2">
+        <!-- 對話泡泡 -->
+        <div id="speech-bubble" class="mb-2 px-5 py-2 rounded-2xl bg-white border-2 border-fox-300 text-forest-900 font-bold text-sm sm:text-base shadow-sm transition-all duration-300 transform scale-100">
+          「コンコン！歡迎來到狐狸森之屋～ 🦊」
+        </div>
+
+        <!-- SVG 可愛日系插畫狐狸 -->
+        <div class="w-full max-w-[340px] sm:max-w-[390px] aspect-square flex items-center justify-center relative">
+          <svg id="fox-svg" viewBox="0 0 360 340" class="w-full h-full drop-shadow-md overflow-visible">
+            <!-- 地板陰影 -->
+            <ellipse cx="180" cy="312" rx="115" ry="16" fill="#EBD7BE" opacity="0.75" />
+
+            <!-- 蓬鬆大尾巴 (可隨好感度變大變蓬鬆) -->
+            <g id="fox-tail">
+              <path d="M235 255 C305 245, 342 185, 315 135 C295 100, 255 125, 242 175 C235 202, 225 230, 235 255 Z" fill="#F26419" />
+              <!-- 尾巴尖端奶油白毛 -->
+              <path d="M315 135 C304 115, 282 118, 270 136 C284 146, 296 154, 313 158 C320 150, 319 142, 315 135 Z" fill="#FFFDF9" />
+            </g>
+
+            <!-- 身體與蓬鬆胸毛 -->
+            <g id="fox-body">
+              <path d="M122 215 C105 255, 112 302, 145 308 L215 308 C248 302, 255 255, 238 215 Z" fill="#F26419" />
+              <!-- 奶油白胸毛圍巾 -->
+              <path d="M142 212 C142 252, 160 278, 180 285 C200 278, 218 252, 218 212 Z" fill="#FFFDF9" />
+              <!-- 胸毛絨毛細節 -->
+              <path d="M162 268 L170 282 L180 274 L190 282 L198 268" fill="none" stroke="#FCEFD9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- 前腳腳掌 -->
+              <ellipse cx="152" cy="304" rx="16" ry="10" fill="#2D241E" />
+              <ellipse cx="208" cy="304" rx="16" ry="10" fill="#2D241E" />
+            </g>
+
+            <!-- 左耳 (點擊可抖動) -->
+            <g id="left-ear" role="button" aria-label="狐狸左耳">
+              <path d="M118 125 L82 42 C79 35, 88 29, 95 34 L152 88 Z" fill="#F26419" />
+              <!-- 深色耳尖 -->
+              <path d="M95 34 L82 42 L93 68 L113 51 Z" fill="#2D241E" />
+              <!-- 內耳絨毛 -->
+              <path d="M118 112 L94 56 L140 93 Z" fill="#FCEFD9" />
+            </g>
+
+            <!-- 右耳 (點擊可抖動) -->
+            <g id="right-ear" role="button" aria-label="狐狸右耳">
+              <path d="M242 125 L278 42 C281 35, 272 29, 265 34 L208 88 Z" fill="#F26419" />
+              <!-- 深色耳尖 -->
+              <path d="M265 34 L278 42 L267 68 L247 51 Z" fill="#2D241E" />
+              <!-- 內耳絨毛 -->
+              <path d="M242 112 L266 56 L220 93 Z" fill="#FCEFD9" />
+            </g>
+
+            <!-- 頭部主體 (可撫摸頭頂) -->
+            <g id="fox-head">
+              <!-- 蓬鬆臉頰輪廓 -->
+              <path d="M180 78 C132 78, 96 112, 86 154 C82 170, 96 178, 108 176 C100 186, 108 196, 122 196 C140 214, 162 222, 180 222 C198 222, 220 214, 238 196 C252 196, 260 186, 252 176 C264 178, 278 170, 274 154 C264 112, 228 78, 180 78 Z" fill="#F26419" />
+
+              <!-- 臉頰兩側白色毛髮 -->
+              <path d="M86 154 C82 170, 96 178, 108 176 C100 186, 108 196, 122 196 C140 214, 162 222, 180 222 C198 222, 220 214, 238 196 C252 196, 260 186, 252 176 C264 178, 278 170, 274 154 C250 156, 225 166, 204 182 C190 174, 170 174, 156 182 C135 166, 110 156, 86 154 Z" fill="#FFFDF9" />
+
+              <!-- 頭頂撫摸互動熱區 -->
+              <ellipse id="head-pet-zone" cx="180" cy="105" rx="52" ry="26" fill="transparent" class="cursor-grab active:cursor-grabbing" />
+
+              <!-- 可愛小眉毛 -->
+              <path d="M132 126 Q142 120 152 126" fill="none" stroke="#FFFDF9" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M208 126 Q218 120 228 126" fill="none" stroke="#FFFDF9" stroke-width="3.5" stroke-linecap="round" />
+
+              <!-- 臉頰腮紅 -->
+              <ellipse id="blush-left" cx="122" cy="168" rx="13" ry="7" fill="#FF7B7B" opacity="0.45" />
+              <ellipse id="blush-right" cx="238" cy="168" rx="13" ry="7" fill="#FF7B7B" opacity="0.45" />
+
+              <!-- 眼睛群組 (預設睜開，會跟隨滑鼠) -->
+              <g id="eyes-open">
+                <!-- 左眼白 -->
+                <circle cx="142" cy="146" r="13" fill="#2D241E" />
+                <!-- 左眼瞳孔高光 (JS動態移動) -->
+                <g id="pupil-left">
+                  <circle cx="142" cy="146" r="7" fill="#4A2E1B" />
+                  <circle cx="139" cy="142" r="3.8" fill="#FFFFFF" />
+                  <circle cx="146" cy="149" r="1.8" fill="#FFFFFF" />
+                </g>
+
+                <!-- 右眼白 -->
+                <circle cx="218" cy="146" r="13" fill="#2D241E" />
+                <!-- 右眼瞳孔高光 (JS動態移動) -->
+                <g id="pupil-right">
+                  <circle cx="218" cy="146" r="7" fill="#4A2E1B" />
+                  <circle cx="215" cy="142" r="3.8" fill="#FFFFFF" />
+                  <circle cx="222" cy="149" r="1.8" fill="#FFFFFF" />
+                </g>
+              </g>
+
+              <!-- 瞇瞇眼開心表情 (預設隱藏，撫摸或餵食時切換) -->
+              <g id="eyes-happy" class="hidden">
+                <path d="M129 148 Q142 134 155 148" fill="none" stroke="#2D241E" stroke-width="4.5" stroke-linecap="round" />
+                <path d="M205 148 Q218 134 231 148" fill="none" stroke="#2D241E" stroke-width="4.5" stroke-linecap="round" />
+              </g>
+
+              <!-- 星星眼表情 (高好感度解鎖) -->
+              <g id="eyes-star" class="hidden">
+                <text x="142" y="153" text-anchor="middle" font-size="24">✨</text>
+                <text x="218" y="153" text-anchor="middle" font-size="24">✨</text>
+              </g>
+
+              <!-- 嘴巴 -->
+              <g id="mouth-normal">
+                <path d="M169 188 Q174.5 194 180 187 Q185.5 194 191 188" fill="none" stroke="#2D241E" stroke-width="3" stroke-linecap="round" />
+              </g>
+              <g id="mouth-happy" class="hidden">
+                <path d="M170 187 Q180 202 190 187 Z" fill="#FF7B7B" stroke="#2D241E" stroke-width="2.5" stroke-linejoin="round" />
+              </g>
+
+              <!-- 鼻子 (點擊發愛心與音效) -->
+              <g id="fox-nose" role="button" aria-label="狐狸鼻子">
+                <ellipse cx="180" cy="176" rx="10" ry="7" fill="#2D241E" />
+                <ellipse cx="177" cy="174" rx="3.2" ry="1.8" fill="#FFFFFF" opacity="0.7" />
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 數值進度條 (好感度 & 蓬鬆度) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto mt-2">
+        <!-- 好感度 -->
+        <div class="bg-white/90 rounded-2xl p-4 border border-cream-200 shadow-sm">
+          <div class="flex justify-between items-center text-sm font-bold mb-1.5">
+            <span class="text-fox-600 flex items-center gap-1">❤️ 好感度</span>
+            <span id="affection-val" class="text-forest-900">20 / 100</span>
+          </div>
+          <div class="w-full h-3.5 bg-cream-200 rounded-full overflow-hidden">
+            <div id="affection-bar" class="h-full bg-gradient-to-r from-fox-300 to-fox-500 rounded-full progress-bar-fill" style="width: 20%;"></div>
+          </div>
+        </div>
+
+        <!-- 蓬鬆度 -->
+        <div class="bg-white/90 rounded-2xl p-4 border border-cream-200 shadow-sm">
+          <div class="flex justify-between items-center text-sm font-bold mb-1.5">
+            <span class="text-forest-700 flex items-center gap-1">☁️ 尾巴蓬鬆度</span>
+            <span id="fluff-val" class="text-forest-900">30 / 100</span>
+          </div>
+          <div class="w-full h-3.5 bg-cream-200 rounded-full overflow-hidden">
+            <div id="fluff-bar" class="h-full bg-gradient-to-r from-forest-300 to-forest-500 rounded-full progress-bar-fill" style="width: 30%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 互動操作按鈕區 (餵食與撫摸) -->
+      <div class="mt-6 max-w-2xl mx-auto">
+        <p class="text-center text-xs font-bold text-forest-700/70 mb-3">👇 選擇互動方式照顧小狐狸</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <button onclick="interactWithFox('tofu', event)" class="group flex flex-col items-center justify-center p-3.5 rounded-2xl bg-white hover:bg-fox-500 hover:text-white border-2 border-cream-300 hover:border-fox-500 shadow-sm transition-all active:scale-95">
+            <span class="text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform">🍢</span>
+            <span class="font-bold text-sm">餵食油豆腐</span>
+            <span class="text-[11px] opacity-75">好感 +12 / 蓬鬆 +5</span>
+          </button>
+
+          <button onclick="interactWithFox('berry', event)" class="group flex flex-col items-center justify-center p-3.5 rounded-2xl bg-white hover:bg-fox-500 hover:text-white border-2 border-cream-300 hover:border-fox-500 shadow-sm transition-all active:scale-95">
+            <span class="text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform">🍓</span>
+            <span class="font-bold text-sm">餵食森林漿果</span>
+            <span class="text-[11px] opacity-75">好感 +8 / 蓬鬆 +10</span>
+          </button>
+
+          <button onclick="interactWithFox('fish', event)" class="group flex flex-col items-center justify-center p-3.5 rounded-2xl bg-white hover:bg-fox-500 hover:text-white border-2 border-cream-300 hover:border-fox-500 shadow-sm transition-all active:scale-95">
+            <span class="text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform">🐟</span>
+            <span class="font-bold text-sm">餵食香烤小魚</span>
+            <span class="text-[11px] opacity-75">好感 +15 / 蓬鬆 +8</span>
+          </button>
+
+          <button onclick="interactWithFox('pet', event)" class="group flex flex-col items-center justify-center p-3.5 rounded-2xl bg-forest-500 text-white hover:bg-forest-700 border-2 border-forest-500 shadow-sm transition-all active:scale-95">
+            <span class="text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform">✋</span>
+            <span class="font-bold text-sm">溫柔摸摸頭</span>
+            <span class="text-[11px] opacity-85">好感 +10 / 蓬鬆 +15</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 狐狸冷知識與品種圖鑑卡片 -->
+    <section id="encyclopedia" class="space-y-6">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-fox-300/25 text-fox-700 text-xs sm:text-sm font-bold mb-2">
+          📖 點擊卡片翻看冷知識
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-forest-900">
+          世界超萌狐狸圖鑑
+        </h2>
+        <p class="text-sm sm:text-base text-forest-700/80 mt-1.5">
+          每種狐狸都有獨特的可愛魅力——從雪白小糯米糍到自帶厭世臉的方臉大叔！
+        </p>
+      </div>
+
+      <!-- 圖鑑卡片網格 (JS 動態渲染) -->
+      <div id="fox-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- 卡片將由 JavaScript 注入 -->
+      </div>
+    </section>
+
+    <!-- 4. 每日狐狸療癒籤筒 -->
+    <section id="omikuji" class="bg-gradient-to-br from-forest-700 to-forest-900 text-cream-50 rounded-[2.25rem] p-6 sm:p-10 shadow-card relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-64 h-64 bg-fox-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-2xl mx-auto text-center space-y-6 relative z-10">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-cream-50/15 text-fox-300 text-xs sm:text-sm font-bold mb-2">
+            ⛩️ 稻荷森林的祝福
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black tracking-wide">
+            每日狐狸療癒籤筒
+          </h2>
+          <p class="text-cream-200/85 text-sm sm:text-base mt-1.5">
+            深呼吸，默念一件讓你煩惱的小事，讓小狐狸為你抽一張今日暖心幸運籤。
+          </p>
+        </div>
+
+        <!-- 籤筒視覺與抽籤按鈕 -->
+        <div class="flex flex-col items-center justify-center gap-5">
+          <div id="omikuji-box" class="w-28 h-36 bg-gradient-to-b from-fox-400 to-fox-600 rounded-2xl border-4 border-cream-200 shadow-lg flex flex-col items-center justify-center relative cursor-pointer hover:scale-105 transition-transform" onclick="drawFortune()">
+            <!-- 籤棒露出一角 -->
+            <div class="w-3 h-7 bg-cream-100 rounded-t-sm -mt-12 mb-2 border border-fox-700"></div>
+            <div class="bg-cream-50 text-fox-700 font-black px-2 py-3 rounded-lg text-sm leading-tight tracking-widest border border-fox-300">
+              狐<br>狸<br>御<br>神<br>籤
+            </div>
+          </div>
+
+          <button id="draw-btn" onclick="drawFortune()" class="px-7 py-3.5 rounded-full bg-fox-500 hover:bg-fox-400 text-white font-bold text-base shadow-lg hover:shadow-fox-500/30 transition-all active:scale-95 flex items-center gap-2">
+            <span>🎋 搖一搖抽取今日狐狸籤</span>
+          </button>
+        </div>
+
+        <!-- 籤詩結果展示卡 -->
+        <div id="fortune-result" class="hidden mt-6 bg-cream-50 text-forest-900 rounded-3xl p-6 sm:p-8 border-4 border-fox-300 shadow-xl text-left transition-all duration-500 transform">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-cream-300 pb-4 mb-4">
+            <div class="flex items-center gap-3">
+              <span id="fortune-emoji" class="text-4xl">🦊</span>
+              <div>
+                <span class="text-xs font-bold text-fox-600 uppercase tracking-wider">今日運勢等級</span>
+                <h3 id="fortune-rank" class="text-2xl font-black text-fox-600">超級大吉 · 蓬鬆滿分</h3>
+              </div>
+            </div>
+            <span id="fortune-lucky-item" class="px-3.5 py-1.5 rounded-full bg-forest-100 text-forest-700 text-xs sm:text-sm font-bold">
+              🍀 幸運小物：熱呼呼豆皮壽司
+            </span>
+          </div>
+
+          <p id="fortune-message" class="text-base sm:text-lg font-medium leading-relaxed text-forest-900 mb-4">
+            「就像狐狸把臉埋進蓬鬆的大尾巴裡睡午覺一樣，今天所有的煩惱都會變得軟綿綿的！放輕鬆，好運正朝你小跑過來。」
+          </p>
+
+          <div class="bg-cream-100 rounded-2xl p-3.5 text-xs sm:text-sm text-forest-700 flex items-center justify-between">
+            <span>💡 <strong>狐狸小叮嚀：</strong><span id="fortune-tip">記得多喝水，偶爾伸個大懶腰！</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="border-t border-cream-200 bg-cream-100/70 py-8 text-center text-sm text-forest-700/80">
+    <p class="font-bold text-forest-900 mb-1">🦊 狐狸超可愛 (Foxes Are Super Cute)</p>
+    <p>願你每天都能擁有像狐狸尾巴一樣蓬鬆溫暖的好心情 ✨</p>
+  </footer>
+
+  <script>
+    /**
+     * ==========================================
+     * 1. 音效系統 (使用 Tone.js 合成可愛療癒音效)
+     * ==========================================
+     */
+    let soundEnabled = true;
+    let synth = null;
+
+    function initAudio() {
+      if (!synth && typeof Tone !== 'undefined') {
+        synth = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'sine' },
+          envelope: { attack: 0.02, decay: 0.15, sustain: 0.1, release: 0.4 }
+        }).toDestination();
+        synth.volume.value = -8;
+      }
+    }
+
+    async function playCuteSound(type) {
+      if (!soundEnabled) return;
+      try {
+        if (Tone.context.state !== 'running') {
+          await Tone.start();
+        }
+        initAudio();
+        if (!synth) return;
+
+        const now = Tone.now();
+        if (type === 'boop') {
+          // 鼻子按壓「啵！」高音雙音
+          synth.triggerAttackRelease('C6', '16n', now);
+          synth.triggerAttackRelease('G6', '16n', now + 0.06);
+        } else if (type === 'ear') {
+          // 耳朵抖動輕快音
+          synth.triggerAttackRelease('E5', '32n', now);
+          synth.triggerAttackRelease('A5', '32n', now + 0.05);
+        } else if (type === 'eat') {
+          // 吃東西「嚼嚼」三連音
+          synth.triggerAttackRelease('D5', '16n', now);
+          synth.triggerAttackRelease('F#5', '16n', now + 0.09);
+          synth.triggerAttackRelease('A5', '8n', now + 0.18);
+        } else if (type === 'pet') {
+          // 撫摸溫暖和弦
+          synth.triggerAttackRelease(['C5', 'E5', 'G5', 'B5'], '4n', now);
+        } else if (type === 'fortune') {
+          // 抽籤風鈴聲
+          synth.triggerAttackRelease('G5', '16n', now);
+          synth.triggerAttackRelease('B5', '16n', now + 0.08);
+          synth.triggerAttackRelease('D6', '16n', now + 0.16);
+          synth.triggerAttackRelease('G6', '4n', now + 0.24);
+        }
+      } catch (e) {
+        // 忽略自動播放政策限制錯誤
+      }
+    }
+
+    document.getElementById('sound-toggle').addEventListener('click', function () {
+      soundEnabled = !soundEnabled;
+      this.textContent = soundEnabled ? '🔊' : '🔇';
+      spawnFloatingParticle(this.getBoundingClientRect().left + 16, this.getBoundingClientRect().top + 20, soundEnabled ? '音效已開啟 ♪' : '靜音模式');
+    });
+
+    /**
+     * ==========================================
+     * 2. 漂浮粒子與文字泡泡特效
+     * ==========================================
+     */
+    const cutePhrases = [
+      '嚶嚶～ ❤️',
+      'コンコン！🦊',
+      '好舒服呀～ ✨',
+      '尾巴搖搖 ♪',
+      '超喜歡你！💕',
+      '蹭蹭手心～ 🌸',
+      '好幸福喔！🍡'
+    ];
+
+    function spawnFloatingParticle(x, y, content) {
+      const el = document.createElement('div');
+      el.className = 'floating-particle font-bold text-sm sm:text-base px-3 py-1 rounded-full bg-white/95 text-fox-600 border border-fox-300 shadow-sm whitespace-nowrap';
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      el.textContent = content;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1350);
+    }
+
+    /**
+     * ==========================================
+     * 3. 動態 SVG 狐狸互動邏輯 (眼神追蹤、耳朵、鼻子)
+     * ==========================================
+     */
+    const foxSvg = document.getElementById('fox-svg');
+    const pupilLeft = document.getElementById('pupil-left');
+    const pupilRight = document.getElementById('pupil-right');
+    const leftEar = document.getElementById('left-ear');
+    const rightEar = document.getElementById('right-ear');
+    const foxNose = document.getElementById('fox-nose');
+    const headPetZone = document.getElementById('head-pet-zone');
+
+    // 滑鼠 / 觸控移動時眼球跟隨
+    function handlePointerMove(clientX, clientY) {
+      if (!foxSvg) return;
+      const rect = foxSvg.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height * 0.43;
+
+      const dx = clientX - centerX;
+      const dy = clientY - centerY;
+      const angle = Math.atan2(dy, dx);
+      const maxOffset = 4.2;
+      const distance = Math.min(maxOffset, Math.hypot(dx, dy) / 35);
+
+      const offsetX = Math.cos(angle) * distance;
+      const offsetY = Math.sin(angle) * distance;
+
+      pupilLeft.setAttribute('transform', `translate(${offsetX.toFixed(2)}, ${offsetY.toFixed(2)})`);
+      pupilRight.setAttribute('transform', `translate(${offsetX.toFixed(2)}, ${offsetY.toFixed(2)})`);
+    }
+
+    window.addEventListener('mousemove', (e) => handlePointerMove(e.clientX, e.clientY));
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    // 點擊左耳
+    leftEar.addEventListener('click', (e) => {
+      e.stopPropagation();
+      leftEar.classList.remove('ear-twitch-left');
+      void leftEar.offsetWidth; // 觸發重繪重啟動畫
+      leftEar.classList.add('ear-twitch-left');
+      playCuteSound('ear');
+      spawnFloatingParticle(e.clientX, e.clientY - 10, '耳朵抖抖～ 👂✨');
+      updateFoxDialogue('「呀！耳朵很敏感的呢～ コン！」');
+    });
+
+    // 點擊右耳
+    rightEar.addEventListener('click', (e) => {
+      e.stopPropagation();
+      rightEar.classList.remove('ear-twitch-right');
+      void rightEar.offsetWidth;
+      rightEar.classList.add('ear-twitch-right');
+      playCuteSound('ear');
+      spawnFloatingParticle(e.clientX, e.clientY - 10, '聽見你囉～ ♪');
+      updateFoxDialogue('「是在叫本狐嗎？コンコン！」');
+    });
+
+    // 點擊鼻子
+    foxNose.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playCuteSound('boop');
+      const randomPhrase = cutePhrases[Math.floor(Math.random() * cutePhrases.length)];
+      spawnFloatingParticle(e.clientX, e.clientY - 15, `❤️ ${randomPhrase}`);
+      triggerTempExpression('happy', 1200);
+      addStats(4, 2);
+      updateFoxDialogue(`「鼻頭被按到了！${randomPhrase}」`);
+    });
+
+    // 直接點擊頭頂區域撫摸
+    headPetZone.addEventListener('click', (e) => {
+      interactWithFox('pet', e);
+    });
+
+    /**
+     * ==========================================
+     * 4. 餵食與撫摸養成系統
+     * ==========================================
+     */
+    let affection = 20;
+    let fluffiness = 30;
+    let expressionTimer = null;
+
+    const affectionBar = document.getElementById('affection-bar');
+    const fluffBar = document.getElementById('fluff-bar');
+    const affectionVal = document.getElementById('affection-val');
+    const fluffVal = document.getElementById('fluff-val');
+    const statusText = document.getElementById('fox-status-text');
+    const titleText = document.getElementById('fox-title-text');
+    const speechBubble = document.getElementById('speech-bubble');
+    const foxTail = document.getElementById('fox-tail');
+
+    function updateFoxDialogue(text) {
+      speechBubble.textContent = text;
+      speechBubble.classList.add('scale-105', 'border-fox-500');
+      setTimeout(() => {
+        speechBubble.classList.remove('scale-105', 'border-fox-500');
+      }, 280);
+    }
+
+    function triggerTempExpression(mode, duration = 1600) {
+      const eyesOpen = document.getElementById('eyes-open');
+      const eyesHappy = document.getElementById('eyes-happy');
+      const eyesStar = document.getElementById('eyes-star');
+      const mouthNormal = document.getElementById('mouth-normal');
+      const mouthHappy = document.getElementById('mouth-happy');
+      const blushLeft = document.getElementById('blush-left');
+      const blushRight = document.getElementById('blush-right');
+
+      if (expressionTimer) clearTimeout(expressionTimer);
+
+      eyesOpen.classList.add('hidden');
+      eyesHappy.classList.add('hidden');
+      eyesStar.classList.add('hidden');
+      mouthNormal.classList.add('hidden');
+      mouthHappy.classList.remove('hidden');
+      blushLeft.setAttribute('opacity', '0.85');
+      blushRight.setAttribute('opacity', '0.85');
+      foxTail.classList.add('tail-wag-fast');
+
+      if (mode === 'star') {
+        eyesStar.classList.remove('hidden');
+      } else {
+        eyesHappy.classList.remove('hidden');
+      }
+
+      expressionTimer = setTimeout(() => {
+        // 如果好感度已達 100，常駐星星眼或開心笑臉
+        if (affection >= 100) {
+          eyesHappy.classList.remove('hidden');
+          eyesStar.classList.add('hidden');
+        } else {
+          eyesOpen.classList.remove('hidden');
+          eyesHappy.classList.add('hidden');
+          eyesStar.classList.add('hidden');
+          mouthNormal.classList.remove('hidden');
+          mouthHappy.classList.add('hidden');
+          blushLeft.setAttribute('opacity', '0.45');
+          blushRight.setAttribute('opacity', '0.45');
+        }
+        foxTail.classList.remove('tail-wag-fast');
+      }, duration);
+    }
+
+    function addStats(dAffection, dFluff) {
+      affection = Math.min(100, affection + dAffection);
+      fluffiness = Math.min(100, fluffiness + dFluff);
+
+      affectionBar.style.width = `${affection}%`;
+      fluffBar.style.width = `${fluffiness}%`;
+      affectionVal.textContent = `${affection} / 100`;
+      fluffVal.textContent = `${fluffiness} / 100`;
+
+      // 根據蓬鬆度微調尾巴大小視覺
+      const tailScale = 1 + (fluffiness / 100) * 0.16;
+      foxTail.style.scale = `${tailScale.toFixed(2)}`;
+
+      // 更新稱號與狀態解鎖
+      const total = affection + fluffiness;
+      if (total >= 200) {
+        titleText.textContent = '👑 森林守護神狐大人';
+        statusText.textContent = '幸福到冒出粉紅泡泡！';
+      } else if (total >= 140) {
+        titleText.textContent = '☁️ 超級蓬鬆毛球團子';
+        statusText.textContent = '把大尾巴借你當枕頭～';
+      } else if (total >= 90) {
+        titleText.textContent = '🍡 黏人精小跟班';
+        statusText.textContent = '開心地一直搖尾巴！';
+      } else {
+        titleText.textContent = '🌱 初見面小奶狐';
+        statusText.textContent = '好奇地歪頭看著你';
+      }
+    }
+
+    function interactWithFox(action, event) {
+      const rect = foxSvg.getBoundingClientRect();
+      const spawnX = event && event.clientX ? event.clientX : rect.left + rect.width / 2;
+      const spawnY = event && event.clientY ? event.clientY - 20 : rect.top + rect.height * 0.3;
+
+      if (action === 'tofu') {
+        playCuteSound('eat');
+        addStats(12, 5);
+        triggerTempExpression('star', 1800);
+        spawnFloatingParticle(spawnX, spawnY, '🍢 咔滋咔滋！超愛油豆腐！');
+        updateFoxDialogue('「是香噴噴的油豆腐！本狐最喜歡這個了～ ✨」');
+      } else if (action === 'berry') {
+        playCuteSound('eat');
+        addStats(8, 10);
+        triggerTempExpression('happy', 1600);
+        spawnFloatingParticle(spawnX, spawnY, '🍓 酸酸甜甜好美味！');
+        updateFoxDialogue('「嚼嚼～ 森林漿果讓毛髮變得更亮麗蓬鬆了！」');
+      } else if (action === 'fish') {
+        playCuteSound('eat');
+        addStats(15, 8);
+        triggerTempExpression('star', 1800);
+        spawnFloatingParticle(spawnX, spawnY, '🐟 幸福度爆表！！');
+        updateFoxDialogue('「哇啊～ 香烤小魚乾！以後我都跟著你混啦！」');
+      } else if (action === 'pet') {
+        playCuteSound('pet');
+        addStats(10, 15);
+        triggerTempExpression('happy', 1700);
+        spawnFloatingParticle(spawnX, spawnY, '☁️ 呼嚕呼嚕～ 好蓬鬆～');
+        updateFoxDialogue('「唔嗯～ 摸頭頂最舒服了，再多摸幾下嘛～ 💕」');
+      }
+    }
+
+    /**
+     * ==========================================
+     * 5. 狐狸品種圖鑑與冷知識翻轉卡片
+     * ==========================================
+     */
+    const foxSpeciesData = [
+      {
+        id: 'red-fox',
+        name: '赤狐',
+        enName: 'Red Fox',
+        tag: '經典森林精靈',
+        badgeColor: 'bg-fox-500 text-white',
+        cardBg: 'bg-cream-100',
+        emoji: '🦊',
+        expression: '微笑電眼 (˶ᵔ ᵕ ᵔ˶)',
+        trait: '橘紅毛皮配上白圍巾與黑襪子，跳躍捕獵時會像「插蔥」一樣一頭栽進雪裡！',
+        trivia: '冷知識：赤狐能利用地球磁場定位獵物，當牠朝向「東北方」撲擊時，成功率高達 73%！而且牠們會發出超過 28 種不同的可愛叫聲。'
+      },
+      {
+        id: 'arctic-fox',
+        name: '北極狐',
+        enName: 'Arctic Fox',
+        tag: '行走的雪白麻糬',
+        badgeColor: 'bg-sky-500 text-white',
+        cardBg: 'bg-sky-50',
+        emoji: '❄️',
+        expression: '呆萌圓臉 (・ω・)',
+        trait: '冬天換上厚實純白冬毛，捲起來睡覺時簡直是一顆會呼吸的奶油大福！',
+        trivia: '冷知識：北極狐是唯一「腳底板也長滿濃密毛髮」的犬科動物，就像自帶防滑雪地靴，在零下 50°C 的冰原上也能暖呼呼地小跑。'
+      },
+      {
+        id: 'fennec-fox',
+        name: '耳廓狐',
+        enName: 'Fennec Fox',
+        tag: '大耳精靈寶寶',
+        badgeColor: 'bg-amber-500 text-white',
+        cardBg: 'bg-amber-50',
+        emoji: '👂',
+        expression: '無辜大眼 (O w O)',
+        trait: '世界上最小的狐狸！體重不到 1.5 公斤，卻長著一對佔身長三分之一的雷達大耳朵。',
+        trivia: '冷知識：那對超大耳朵不只能聽見沙子底下小昆蟲爬行的聲音，裡頭密布微血管，還能像「天然散熱器」一樣幫牠在沙漠降溫！'
+      },
+      {
+        id: 'tibetan-fox',
+        name: '藏狐',
+        enName: 'Tibetan Fox',
+        tag: '表情包之王',
+        badgeColor: 'bg-forest-700 text-white',
+        cardBg: 'bg-forest-100',
+        emoji: '😑',
+        expression: '看破紅塵 ( ¬_¬ )',
+        trait: '自帶標準「國字臉」與雙眼皮厭世眼神，和其他精緻小臉狐狸形成強烈反差萌！',
+        trivia: '冷知識：藏狐其實一點都不高冷，牠們是超專情的一夫一妻制好夥伴！會和伴侶終身一起在高原上抓鼠兔，方臉只是因為臉頰毛髮特別蓬鬆啦！'
+      }
+    ];
+
+    function renderFoxEncyclopedia() {
+      const grid = document.getElementById('fox-cards-grid');
+      grid.innerHTML = foxSpeciesData.map((fox) => `
+        <div class="perspective-1000 h-80 cursor-pointer group" onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180'); playCuteSound('ear');">
+          <div class="card-inner relative w-full h-full transform-style-3d">
+            
+            <!-- 卡片正面 -->
+            <div class="backface-hidden absolute inset-0 ${fox.cardBg} rounded-3xl p-5 border-2 border-cream-300 shadow-card flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${fox.badgeColor}">${fox.tag}</span>
+                  <span class="text-xs font-bold text-forest-700/60 group-hover:text-fox-600 transition-colors">點擊翻面 ↻</span>
+                </div>
+                <div class="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-4xl mb-3 mx-auto group-hover:scale-110 transition-transform">
+                  ${fox.emoji}
+                </div>
+                <h3 class="text-xl font-black text-center text-forest-900">${fox.name}</h3>
+                <p class="text-xs text-center text-forest-700/70 font-medium mb-2">${fox.enName}</p>
+                <div class="text-center mb-2">
+                  <span class="inline-block px-2.5 py-1 rounded-lg bg-white/80 text-xs font-bold text-fox-600 border border-cream-200">
+                    招牌表情：${fox.expression}
+                  </span>
+                </div>
+              </div>
+              <p class="text-xs text-forest-800 leading-relaxed bg-white/75 p-2.5 rounded-xl">
+                ${fox.trait}
+              </p>
+            </div>
+
+            <!-- 卡片背面 (冷知識) -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-forest-700 text-cream-50 rounded-3xl p-5 border-2 border-forest-500 shadow-card flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between border-b border-forest-500 pb-2.5 mb-3">
+                  <span class="font-bold text-fox-300 text-sm">💡 ${fox.name}冷知識</span>
+                  <span class="text-xs text-cream-200/70">點擊返回 ↺</span>
+                </div>
+                <p class="text-sm leading-relaxed text-cream-100">
+                  ${fox.trivia}
+                </p>
+              </div>
+              <div class="bg-forest-900/60 rounded-xl p-3 text-center text-xs text-fox-300 font-bold">
+                「不管方臉還是圓臉，都是超可愛的狐狸！🦊」
+              </div>
+            </div>
+
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /**
+     * ==========================================
+     * 6. 每日狐狸療癒籤筒
+     * ==========================================
+     */
+    const foxFortunes = [
+      {
+        rank: '超級大吉 · 蓬鬆滿分',
+        emoji: '🦊✨',
+        item: '熱呼呼豆皮壽司',
+        message: '「就像狐狸把臉埋進蓬鬆的大尾巴裡睡午覺一樣，今天所有的煩惱都會變得軟綿綿的！放輕鬆，好運正朝你小跑過來。」',
+        tip: '允許自己今天偷懶 15 分鐘，喝杯喜歡的熱飲吧！'
+      },
+      {
+        rank: '大吉 · 莓果甜心運',
+        emoji: '🍓🦊',
+        item: '草莓牛奶麻糬',
+        message: '「小狐狸在森林裡發現了一整叢甜美的野莓，決定分你一半！今天會有意想不到的小確幸或暖心訊息出現喔。」',
+        tip: '對身邊的人微笑一下，快樂會像蒲公英一樣傳開。'
+      },
+      {
+        rank: '中吉 · 雪地飛撲運',
+        emoji: '❄️🐾',
+        item: '毛茸茸厚襪子',
+        message: '「偶爾像赤狐在雪地裡『噗通』一聲一頭栽進軟雪裡也沒關係！就算姿勢有點呆萌，也是朝著目標前進的可愛過程。」',
+        tip: '別太苛責自己，你已經比昨天更棒了！'
+      },
+      {
+        rank: '吉 · 藏狐淡定運',
+        emoji: '😑🍵',
+        item: '無糖焙茶拿鐵',
+        message: '「用藏狐般看透一切的方臉哲學面對今天的瑣事吧！只要內心保持平靜，沒有什麼事情能破壞你的好心情。」',
+        tip: '深呼吸三次，把不開心的事通通吐出來～'
+      },
+      {
+        rank: '大吉 · 稻荷神社祝福',
+        emoji: '⛩️🍡',
+        item: '三色花見糰子',
+        message: '「神使小狐狸為你搖響了幸運鈴鐺！你一直以來默默努力的事情，很快就會結出金黃色的豐碩果實。」',
+        tip: '相信自己的直覺，大膽跨出那一步吧！'
+      }
+    ];
+
+    let isDrawing = false;
+
+    function drawFortune() {
+      if (isDrawing) return;
+      isDrawing = true;
+
+      const box = document.getElementById('omikuji-box');
+      const resultCard = document.getElementById('fortune-result');
+      const btn = document.getElementById('draw-btn');
+
+      box.classList.add('shaking');
+      btn.disabled = true;
+      btn.innerHTML = '<span>✨ 小狐狸搖籤中...</span>';
+
+      setTimeout(() => {
+        box.classList.remove('shaking');
+        playCuteSound('fortune');
+
+        const picked = foxFortunes[Math.floor(Math.random() * foxFortunes.length)];
+        document.getElementById('fortune-emoji').textContent = picked.emoji;
+        document.getElementById('fortune-rank').textContent = picked.rank;
+        document.getElementById('fortune-lucky-item').textContent = `🍀 幸運小物：${picked.item}`;
+        document.getElementById('fortune-message').textContent = picked.message;
+        document.getElementById('fortune-tip').textContent = picked.tip;
+
+        resultCard.classList.remove('hidden');
+        resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        btn.disabled = false;
+        btn.innerHTML = '<span>🎋 再抽一張狐狸籤</span>';
+        isDrawing = false;
+      }, 650);
+    }
+
+    // 頁面載入完成初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFoxEncyclopedia();
+    });
+  </script>
+</body>
+</html>
